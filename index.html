@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Konsep Dasar Sejarah: Manusia, Ruang, dan Waktu - Kelas X SMA</title>
+    <!-- Memuat Tailwind CSS untuk tata letak responsif dan modern -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Memuat Google Fonts: Merriweather (klasik/sejarah) dan Plus Jakarta Sans (keterbacaan modern) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;0,900;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Memuat Lucide Icons untuk ikonografi edukatif yang bersih -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['Merriweather', 'Georgia', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        parchment: {
+                            50: '#FDFBF7',
+                            100: '#F7F1E5',
+                            200: '#EDE0C8',
+                            300: '#DFC7A0',
+                        },
+                        sepia: {
+                            700: '#5C4033',
+                            800: '#422D23',
+                            900: '#2C1D16',
+                        },
+                        terracotta: {
+                            500: '#C85A32',
+                            600: '#A84420',
+                            700: '#873315',
+                        },
+                        gold: {
+                            500: '#D4AF37',
+                            600: '#B59224',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Animasi halus untuk perpindahan tab dan interaksi kartu */
+        .fade-in {
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Custom scrollbar bertema sejarah */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F7F1E5;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #DFC7A0;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #C85A32;
+        }
+    </style>
+</head>
+<body class="bg-parchment-50 text-sepia-900 font-sans antialiased min-h-screen flex flex-col selection:bg-terracotta-500 selection:text-white">
+
+    <!-- Notifikasi Toast (Pengganti alert() standar) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- HEADER & IDENTITAS MODUL -->
+    <header class="bg-gradient-to-r from-sepia-900 via-sepia-800 to-sepia-900 text-parchment-50 shadow-lg border-b-4 border-gold-500">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 md:py-8">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div>
+                    <div class="flex flex-wrap items-center gap-2 mb-2">
+                        <span class="px-3 py-1 text-xs font-bold uppercase tracking-wider bg-terracotta-600 text-white rounded-full shadow-sm">
+                            Kurikulum Merdeka
+                        </span>
+                        <span class="px-3 py-1 text-xs font-semibold bg-sepia-700 text-parchment-200 rounded-full border border-sepia-600">
+                            Sejarah • Fase E (Kelas X SMA)
+                        </span>
+                    </div>
+                    <h1 class="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-parchment-50 leading-tight">
+                        Konsep Dasar Sejarah: <span class="text-gold-500">Manusia, Ruang, dan Waktu</span>
+                    </h1>
+                    <p class="text-parchment-200 text-sm sm:text-base mt-2 max-w-2xl">
+                        Bahan Ajar Interaktif untuk memahami dimensi utama peristiwa sejarah serta cara berpikir diakronik dan sinkronik.
+                    </p>
+                </div>
+                
+                <!-- Indikator Progres Belajar Siswa -->
+                <div class="bg-sepia-800/80 border border-sepia-700 rounded-xl p-4 min-w-[220px] backdrop-blur-sm">
+                    <div class="flex items-center justify-between text-xs text-parchment-200 mb-1.5">
+                        <span class="font-semibold flex items-center gap-1.5">
+                            <i data-lucide="award" class="w-4 h-4 text-gold-500"></i> Progres Belajar
+                        </span>
+                        <span id="progress-text" class="font-bold text-gold-500">0%</span>
+                    </div>
+                    <div class="w-full bg-sepia-900 rounded-full h-2.5 overflow-hidden border border-sepia-700">
+                        <div id="progress-bar" class="bg-gradient-to-r from-terracotta-500 to-gold-500 h-2.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                    <p class="text-[11px] text-parchment-300 mt-1.5">Selesaikan tiap bagian untuk melengkapi capaian.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- MENU NAVIGASI ANTAR BAGIAN -->
+        <nav class="bg-parchment-100 border-t border-parchment-300 sticky top-0 z-30 shadow-sm">
+            <div class="max-w-6xl mx-auto px-2 sm:px-6">
+                <div class="flex overflow-x-auto no-scrollbar py-2 gap-1.5 sm:gap-2" role="tablist">
+                    <button onclick="switchTab('tp')" id="tab-btn-tp" class="nav-tab active flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold whitespace-nowrap transition-all bg-sepia-800 text-parchment-50 shadow-sm">
+                        <i data-lucide="target" class="w-4 h-4"></i>
+                        <span>1. Tujuan Pembelajaran</span>
+                    </button>
+                    <button onclick="switchTab('materi')" id="tab-btn-materi" class="nav-tab flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold whitespace-nowrap transition-all text-sepia-800 hover:bg-parchment-200">
+                        <i data-lucide="book-open" class="w-4 h-4"></i>
+                        <span>2. Eksplorasi Materi</span>
+                    </button>
+                    <button onclick="switchTab('kasus')" id="tab-btn-kasus" class="nav-tab flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold whitespace-nowrap transition-all text-sepia-800 hover:bg-parchment-200">
+                        <i data-lucide="map-pin" class="w-4 h-4"></i>
+                        <span>3. Studi Kasus</span>
+                    </button>
+                    <button onclick="switchTab('kuis')" id="tab-btn-kuis" class="nav-tab flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold whitespace-nowrap transition-all text-sepia-800 hover:bg-parchment-200">
+                        <i data-lucide="help-circle" class="w-4 h-4"></i>
+                        <span>4. Kuis HOTS</span>
+                    </button>
+                    <button onclick="switchTab('refleksi')" id="tab-btn-refleksi" class="nav-tab flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold whitespace-nowrap transition-all text-sepia-800 hover:bg-parchment-200">
+                        <i data-lucide="pen-tool" class="w-4 h-4"></i>
+                        <span>5. Refleksi Siswa</span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- KONTEN UTAMA -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 py-8">
+
+        <!-- ===================================================================== -->
+        <!-- BAGIAN 1: TUJUAN PEMBELAJARAN (TP)                                    -->
+        <!-- ===================================================================== -->
+        <section id="section-tp" class="tab-section fade-in space-y-6">
+            <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-parchment-200">
+                <div class="flex items-start gap-4 mb-6">
+                    <div class="p-3 bg-parchment-100 rounded-xl border border-parchment-300 text-terracotta-600 shrink-0">
+                        <i data-lucide="compass" class="w-7 h-7"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-terracotta-600">Panduan Belajar</span>
+                        <h2 class="font-serif text-2xl font-bold text-sepia-900 mt-0.5">Capaian & Tujuan Pembelajaran</h2>
+                        <p class="text-sepia-700 text-sm mt-1">Pahami arah pembelajaran kita hari ini sebelum mulai menjelajahi materi sejarah.</p>
+                    </div>
+                </div>
+
+                <!-- Kartu CP & TP -->
+                <div class="grid md:grid-cols-2 gap-6 mb-8">
+                    <div class="bg-parchment-50 rounded-xl p-5 border border-parchment-200 relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-1.5 h-full bg-sepia-800"></div>
+                        <h3 class="font-serif font-bold text-lg text-sepia-900 flex items-center gap-2 mb-2">
+                            <i data-lucide="scroll" class="w-5 h-5 text-sepia-700"></i>
+                            Capaian Pembelajaran (CP) Fase E
+                        </h3>
+                        <p class="text-sm text-sepia-800 leading-relaxed">
+                            Pada akhir Fase E, peserta didik mampu memahami konsep dasar ilmu sejarah yang dapat digunakan untuk menjelaskan peristiwa sejarah; memahami konsep dasar ilmu sejarah sebagai bahan analisis untuk mengkaji peristiwa sejarah; memahami konsep dasar ilmu sejarah sebagai bahan evaluasi untuk mengkaji peristiwa sejarah; serta menganalisis serta mengevaluasi manusia sebagai subjek dan objek sejarah.
+                        </p>
+                    </div>
+
+                    <div class="bg-parchment-50 rounded-xl p-5 border border-parchment-200 relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-1.5 h-full bg-terracotta-600"></div>
+                        <h3 class="font-serif font-bold text-lg text-sepia-900 flex items-center gap-2 mb-3">
+                            <i data-lucide="flag" class="w-5 h-5 text-terracotta-600"></i>
+                            Tujuan Pembelajaran (TP)
+                        </h3>
+                        <p class="text-xs font-semibold text-sepia-700 mb-2">Setelah mengikuti pembelajaran interaktif ini, peserta didik diharapkan:</p>
+                        <ol class="list-decimal list-outside ml-4 space-y-2 text-sm text-sepia-800 leading-relaxed">
+                            <li>
+                                <strong>Mampu menganalisis</strong> keterkaitan peran <strong>manusia</strong> (sebagai subjek dan objek), dimensi <strong>ruang</strong> (spasial), dan dimensi <strong>waktu</strong> (temporal) dalam membentuk sebuah peristiwa sejarah.
+                            </li>
+                            <li>
+                                <strong>Mampu menganalisis</strong> dinamika waktu dalam sejarah yang mencakup konsep <em>perkembangan, kesinambungan, pengulangan, dan perubahan</em> pada kehidupan masyarakat.
+                            </li>
+                            <li>
+                                <strong>Mampu menganalisis</strong> peristiwa sejarah lokal maupun nasional dengan menerapkan cara berpikir <em>diakronik (kronologis)</em> dan <em>sinkronik</em> secara kritis.
+                            </li>
+                        </ol>
+                    </div>
+                </div>
+
+                <!-- Checklist Interaktif Indikator Ketercapaian -->
+                <div class="bg-parchment-100/70 rounded-xl p-5 sm:p-6 border border-parchment-300">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                        <div>
+                            <h3 class="font-serif font-bold text-lg text-sepia-900">Checklist Indikator Ketercapaian Tujuan Pembelajaran</h3>
+                            <p class="text-xs sm:text-sm text-sepia-700">Centang indikator di bawah ini seiring pemahaman yang kamu kuasai selama pembelajaran:</p>
+                        </div>
+                        <span id="tp-counter" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-white text-sepia-800 border border-parchment-300 self-start">
+                            0 / 4 Tercapai
+                        </span>
+                    </div>
+
+                    <div class="space-y-3" id="tp-checklist">
+                        <label class="flex items-start gap-3 p-3.5 bg-white rounded-xl border border-parchment-200 cursor-pointer hover:border-terracotta-500 transition-colors select-none">
+                            <input type="checkbox" onchange="updateTpProgress()" class="tp-check mt-1 w-5 h-5 rounded text-terracotta-600 focus:ring-terracotta-500 border-parchment-300 cursor-pointer">
+                            <span class="text-sm sm:text-base text-sepia-900">
+                                <strong>Indikator 1:</strong> Saya dapat menjelaskan keterkaitan unsur <em>manusia, ruang, dan waktu</em> dalam membentuk suatu peristiwa sejarah.
+                            </span>
+                        </label>
+                        <label class="flex items-start gap-3 p-3.5 bg-white rounded-xl border border-parchment-200 cursor-pointer hover:border-terracotta-500 transition-colors select-none">
+                            <input type="checkbox" onchange="updateTpProgress()" class="tp-check mt-1 w-5 h-5 rounded text-terracotta-600 focus:ring-terracotta-500 border-parchment-300 cursor-pointer">
+                            <span class="text-sm sm:text-base text-sepia-900">
+                                <strong>Indikator 2:</strong> Saya dapat membedakan dimensi waktu dalam sejarah (<em>perkembangan, kesinambungan, pengulangan, dan perubahan</em>).
+                            </span>
+                        </label>
+                        <label class="flex items-start gap-3 p-3.5 bg-white rounded-xl border border-parchment-200 cursor-pointer hover:border-terracotta-500 transition-colors select-none">
+                            <input type="checkbox" onchange="updateTpProgress()" class="tp-check mt-1 w-5 h-5 rounded text-terracotta-600 focus:ring-terracotta-500 border-parchment-300 cursor-pointer">
+                            <span class="text-sm sm:text-base text-sepia-900">
+                                <strong>Indikator 3:</strong> Saya mampu membedakan cara berpikir sejarah secara <em>diakronik (kronologis)</em> dan <em>sinkronik</em>.
+                            </span>
+                        </label>
+                        <label class="flex items-start gap-3 p-3.5 bg-white rounded-xl border border-parchment-200 cursor-pointer hover:border-terracotta-500 transition-colors select-none">
+                            <input type="checkbox" onchange="updateTpProgress()" class="tp-check mt-1 w-5 h-5 rounded text-terracotta-600 focus:ring-terracotta-500 border-parchment-300 cursor-pointer">
+                            <span class="text-sm sm:text-base text-sepia-900">
+                                <strong>Indikator 4:</strong> Saya dapat mengidentifikasi unsur manusia, ruang, dan waktu dalam peristiwa sejarah nasional maupun sejarah lokal di sekitar saya.
+                            </span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="mt-6 flex justify-end">
+                    <button onclick="switchTab('materi')" class="inline-flex items-center gap-2 px-6 py-3 bg-terracotta-600 hover:bg-terracotta-700 text-white font-semibold rounded-xl shadow-sm transition-all">
+                        <span>Mulai Eksplorasi Materi</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- BAGIAN 2: EKSPLORASI MATERI INTERAKTIF                                -->
+        <!-- ===================================================================== -->
+        <section id="section-materi" class="tab-section hidden fade-in space-y-8">
+            
+            <!-- SUB-BAGIAN A: 3 UNSUR UTAMA SEJARAH -->
+            <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-parchment-200">
+                <div class="mb-6">
+                    <span class="text-xs font-bold uppercase tracking-wider text-terracotta-600">Konsep Fundamental</span>
+                    <h2 class="font-serif text-2xl font-bold text-sepia-900 mt-0.5">Tiga Unsur Utama Peristiwa Sejarah</h2>
+                    <p class="text-sepia-700 text-sm mt-1">Klik masing-masing kartu di bawah ini untuk membedah peran dan contoh konkretnya.</p>
+                </div>
+
+                <!-- Pilihan Tab Unsur Sejarah -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+                    <button onclick="selectUnsur('manusia')" id="btn-unsur-manusia" class="unsur-card active text-left p-5 rounded-xl border-2 border-terracotta-600 bg-parchment-100 shadow-sm transition-all">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="p-2.5 bg-terracotta-600 text-white rounded-lg">
+                                <i data-lucide="users" class="w-5 h-5"></i>
+                            </span>
+                            <span class="text-xs font-bold uppercase text-terracotta-700 bg-terracotta-500/10 px-2.5 py-1 rounded-full">Unsur ke-1</span>
+                        </div>
+                        <h3 class="font-serif font-bold text-lg text-sepia-900">1. Manusia</h3>
+                        <p class="text-xs text-sepia-700 mt-1">Subjek sekaligus Objek Sejarah</p>
+                    </button>
+
+                    <button onclick="selectUnsur('ruang')" id="btn-unsur-ruang" class="unsur-card text-left p-5 rounded-xl border-2 border-parchment-200 bg-parchment-50 hover:border-parchment-300 transition-all">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="p-2.5 bg-sepia-800 text-parchment-50 rounded-lg">
+                                <i data-lucide="globe" class="w-5 h-5"></i>
+                            </span>
+                            <span class="text-xs font-bold uppercase text-sepia-700 bg-parchment-200 px-2.5 py-1 rounded-full">Unsur ke-2</span>
+                        </div>
+                        <h3 class="font-serif font-bold text-lg text-sepia-900">2. Ruang</h3>
+                        <p class="text-xs text-sepia-700 mt-1">Dimensi Spasial / Tempat Peristiwa</p>
+                    </button>
+
+                    <button onclick="selectUnsur('waktu')" id="btn-unsur-waktu" class="unsur-card text-left p-5 rounded-xl border-2 border-parchment-200 bg-parchment-50 hover:border-parchment-300 transition-all">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="p-2.5 bg-sepia-800 text-parchment-50 rounded-lg">
+                                <i data-lucide="clock" class="w-5 h-5"></i>
+                            </span>
+                            <span class="text-xs font-bold uppercase text-sepia-700 bg-parchment-200 px-2.5 py-1 rounded-full">Unsur ke-3</span>
+                        </div>
+                        <h3 class="font-serif font-bold text-lg text-sepia-900">3. Waktu</h3>
+                        <p class="text-xs text-sepia-700 mt-1">Dimensi Temporal & Perubahan</p>
+                    </button>
+                </div>
+
+                <!-- Panel Detail Unsur Sejarah -->
+                <div id="unsur-detail-panel" class="bg-parchment-50 rounded-xl p-6 border border-parchment-300 transition-all">
+                    <!-- Konten diisi secara dinamis oleh JavaScript -->
+                </div>
+            </div>
+
+            <!-- SUB-BAGIAN B: SIMULASI DIAKRONIK VS SINKRONIK -->
+            <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-parchment-200">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-terracotta-600">Cara Berpikir Sejarah</span>
+                        <h2 class="font-serif text-2xl font-bold text-sepia-900 mt-0.5">Diakronik vs Sinkronik</h2>
+                        <p class="text-sepia-700 text-sm mt-1">Gunakan tombol mode di bawah untuk membandingkan bagaimana sejarawan membedah sebuah peristiwa.</p>
+                    </div>
+
+                    <!-- Toggle Switch Interaktif -->
+                    <div class="inline-flex p-1.5 bg-parchment-200 rounded-xl self-start">
+                        <button onclick="setThinkingMode('diakronik')" id="mode-btn-diakronik" class="px-4 py-2 rounded-lg text-sm font-bold transition-all bg-sepia-800 text-white shadow-sm">
+                            Mode Diakronik
+                        </button>
+                        <button onclick="setThinkingMode('sinkronik')" id="mode-btn-sinkronik" class="px-4 py-2 rounded-lg text-sm font-bold transition-all text-sepia-800 hover:text-sepia-900">
+                            Mode Sinkronik
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Visualisasi Interaktif Diakronik vs Sinkronik -->
+                <div id="thinking-visual-box" class="bg-parchment-50 rounded-xl p-6 border border-parchment-300">
+                    <!-- Konten visual dinamis -->
+                </div>
+
+                <div class="mt-6 flex justify-between items-center">
+                    <button onclick="switchTab('tp')" class="inline-flex items-center gap-2 px-4 py-2.5 text-sepia-700 hover:bg-parchment-100 font-semibold rounded-xl transition-all text-sm">
+                        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                        <span>Sebelumnya</span>
+                    </button>
+                    <button onclick="switchTab('kasus')" class="inline-flex items-center gap-2 px-6 py-3 bg-terracotta-600 hover:bg-terracotta-700 text-white font-semibold rounded-xl shadow-sm transition-all">
+                        <span>Lanjut ke Studi Kasus</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- BAGIAN 3: STUDI KASUS INTERAKTIF (PEMETAAN PERISTIWA)                 -->
+        <!-- ===================================================================== -->
+        <section id="section-kasus" class="tab-section hidden fade-in space-y-6">
+            <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-parchment-200">
+                <div class="mb-6">
+                    <span class="text-xs font-bold uppercase tracking-wider text-terracotta-600">Laboratorium Analisis Sejarah</span>
+                    <h2 class="font-serif text-2xl font-bold text-sepia-900 mt-0.5">Studi Kasus: Pemetaan Manusia, Ruang, dan Waktu</h2>
+                    <p class="text-sepia-700 text-sm mt-1">Pilih salah satu peristiwa sejarah di bawah, lalu petakan kartu fakta ke dalam kategori unsur sejarah yang tepat!</p>
+                </div>
+
+                <!-- Pilihan Studi Kasus -->
+                <div class="flex flex-wrap gap-2.5 mb-6" id="case-selector">
+                    <button onclick="loadCaseStudy(0)" id="case-btn-0" class="case-btn px-4 py-2.5 rounded-xl text-sm font-bold border-2 border-terracotta-600 bg-terracotta-600 text-white transition-all">
+                        1. Proklamasi Kemerdekaan RI
+                    </button>
+                    <button onclick="loadCaseStudy(1)" id="case-btn-1" class="case-btn px-4 py-2.5 rounded-xl text-sm font-bold border-2 border-parchment-300 bg-parchment-50 text-sepia-800 hover:border-terracotta-500 transition-all">
+                        2. Peristiwa Rengasdengklok
+                    </button>
+                    <button onclick="loadCaseStudy(2)" id="case-btn-2" class="case-btn px-4 py-2.5 rounded-xl text-sm font-bold border-2 border-parchment-300 bg-parchment-50 text-sepia-800 hover:border-terracotta-500 transition-all">
+                        3. Pertempuran Surabaya
+                    </button>
+                </div>
+
+                <!-- Deskripsi Konteks Peristiwa -->
+                <div class="bg-parchment-100 rounded-xl p-5 border border-parchment-300 mb-6">
+                    <h3 id="case-title" class="font-serif font-bold text-lg text-sepia-900 mb-1.5"></h3>
+                    <p id="case-description" class="text-sm text-sepia-800 leading-relaxed"></p>
+                </div>
+
+                <!-- Area Interaksi: Pilih Kartu Fakta -> Klik Kotak Kategori (Ramah Mouse & Layar Sentuh HP) -->
+                <div class="mb-6">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-bold uppercase tracking-wider text-sepia-700">Langkah 1: Pilih Kartu Fakta di Bawah Ini</span>
+                        <button onclick="resetCaseStudy()" class="text-xs font-semibold text-terracotta-600 hover:underline flex items-center gap-1">
+                            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset Kartu
+                        </button>
+                    </div>
+                    <div id="fact-cards-pool" class="flex flex-wrap gap-2.5 min-h-[56px] p-4 bg-parchment-50 rounded-xl border border-dashed border-parchment-300">
+                        <!-- Kartu fakta di-render via JS -->
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <span class="text-xs font-bold uppercase tracking-wider text-sepia-700 block mb-3">Langkah 2: Klik Zona Kategori di Bawah untuk Memasukkan Kartu yang Dipilih</span>
+                    <div class="grid md:grid-cols-3 gap-4">
+                        <!-- Zona Manusia -->
+                        <div onclick="placeSelectedFact('manusia')" class="drop-zone cursor-pointer bg-parchment-50 hover:bg-parchment-100/80 border-2 border-parchment-300 hover:border-terracotta-500 rounded-xl p-4 transition-all min-h-[170px] flex flex-col">
+                            <div class="flex items-center gap-2 pb-2.5 mb-3 border-b border-parchment-200">
+                                <span class="p-1.5 bg-terracotta-600 text-white rounded-lg"><i data-lucide="users" class="w-4 h-4"></i></span>
+                                <h4 class="font-serif font-bold text-sepia-900">Unsur Manusia (Tokoh)</h4>
+                            </div>
+                            <div id="zone-manusia" class="space-y-2 flex-grow"></div>
+                        </div>
+
+                        <!-- Zona Ruang -->
+                        <div onclick="placeSelectedFact('ruang')" class="drop-zone cursor-pointer bg-parchment-50 hover:bg-parchment-100/80 border-2 border-parchment-300 hover:border-terracotta-500 rounded-xl p-4 transition-all min-h-[170px] flex flex-col">
+                            <div class="flex items-center gap-2 pb-2.5 mb-3 border-b border-parchment-200">
+                                <span class="p-1.5 bg-sepia-800 text-white rounded-lg"><i data-lucide="map-pin" class="w-4 h-4"></i></span>
+                                <h4 class="font-serif font-bold text-sepia-900">Unsur Ruang (Lokasi)</h4>
+                            </div>
+                            <div id="zone-ruang" class="space-y-2 flex-grow"></div>
+                        </div>
+
+                        <!-- Zona Waktu -->
+                        <div onclick="placeSelectedFact('waktu')" class="drop-zone cursor-pointer bg-parchment-50 hover:bg-parchment-100/80 border-2 border-parchment-300 hover:border-terracotta-500 rounded-xl p-4 transition-all min-h-[170px] flex flex-col">
+                            <div class="flex items-center gap-2 pb-2.5 mb-3 border-b border-parchment-200">
+                                <span class="p-1.5 bg-gold-600 text-white rounded-lg"><i data-lucide="clock" class="w-4 h-4"></i></span>
+                                <h4 class="font-serif font-bold text-sepia-900">Unsur Waktu (Kapan)</h4>
+                            </div>
+                            <div id="zone-waktu" class="space-y-2 flex-grow"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kotak Umpan Balik Langsung Studi Kasus -->
+                <div id="case-feedback" class="hidden rounded-xl p-4 border text-sm transition-all"></div>
+
+                <!-- Panel Tantangan Analisis Kritis (Level C4 - Menganalisis) -->
+                <div id="case-analysis-challenge" class="mt-6 bg-sepia-900 text-parchment-50 rounded-xl p-5 sm:p-6 border border-gold-500/50">
+                    <div class="flex items-center gap-2 text-gold-500 text-xs font-bold uppercase tracking-wider mb-1.5">
+                        <i data-lucide="brain-circuit" class="w-4 h-4"></i>
+                        <span>Uji Kemampuan Analisis (TP 1: Mampu Menganalisis)</span>
+                    </div>
+                    <h4 id="analysis-question" class="font-serif font-bold text-base sm:text-lg text-white mb-3"></h4>
+                    <div id="analysis-options" class="space-y-2.5"></div>
+                    <div id="analysis-feedback" class="hidden mt-3.5 p-3.5 rounded-lg text-xs sm:text-sm"></div>
+                </div>
+
+                <div class="mt-6 flex justify-between items-center">
+                    <button onclick="switchTab('materi')" class="inline-flex items-center gap-2 px-4 py-2.5 text-sepia-700 hover:bg-parchment-100 font-semibold rounded-xl transition-all text-sm">
+                        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                        <span>Sebelumnya</span>
+                    </button>
+                    <button onclick="switchTab('kuis')" class="inline-flex items-center gap-2 px-6 py-3 bg-terracotta-600 hover:bg-terracotta-700 text-white font-semibold rounded-xl shadow-sm transition-all">
+                        <span>Uji Pemahaman (Kuis HOTS)</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- BAGIAN 4: KUIS EVALUASI INTERAKTIF (HOTS)                             -->
+        <!-- ===================================================================== -->
+        <section id="section-kuis" class="tab-section hidden fade-in space-y-6">
+            <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-parchment-200">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-parchment-200">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-terracotta-600">Evaluasi Pembelajaran</span>
+                        <h2 class="font-serif text-2xl font-bold text-sepia-900 mt-0.5">Kuis Berbasis HOTS (5 Soal)</h2>
+                        <p class="text-sepia-700 text-sm mt-1">Pilih jawaban yang paling tepat untuk melihat pembahasan mendalam setiap soal.</p>
+                    </div>
+                    <div class="bg-parchment-100 px-4 py-2.5 rounded-xl border border-parchment-300 text-right shrink-0">
+                        <span class="text-xs text-sepia-700 block">Skor Sementara</span>
+                        <span id="quiz-score-display" class="font-serif text-2xl font-bold text-terracotta-600">0 / 100</span>
+                    </div>
+                </div>
+
+                <!-- Container Soal Kuis -->
+                <div id="quiz-container" class="space-y-6">
+                    <!-- Soal di-render via JS -->
+                </div>
+
+                <!-- Panel Hasil Akhir Kuis -->
+                <div id="quiz-summary" class="hidden mt-8 bg-parchment-100 rounded-xl p-6 border-2 border-gold-500 text-center">
+                    <h3 class="font-serif text-xl font-bold text-sepia-900 mb-2">Evaluasi Selesai!</h3>
+                    <p id="quiz-summary-text" class="text-sepia-800 text-sm mb-4"></p>
+                    <button onclick="resetQuiz()" class="inline-flex items-center gap-2 px-5 py-2.5 bg-sepia-800 hover:bg-sepia-900 text-white font-semibold rounded-xl text-sm transition-all">
+                        <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                        <span>Ulangi Kuis</span>
+                    </button>
+                </div>
+
+                <div class="mt-8 flex justify-between items-center pt-4 border-t border-parchment-200">
+                    <button onclick="switchTab('kasus')" class="inline-flex items-center gap-2 px-4 py-2.5 text-sepia-700 hover:bg-parchment-100 font-semibold rounded-xl transition-all text-sm">
+                        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                        <span>Sebelumnya</span>
+                    </button>
+                    <button onclick="switchTab('refleksi')" class="inline-flex items-center gap-2 px-6 py-3 bg-terracotta-600 hover:bg-terracotta-700 text-white font-semibold rounded-xl shadow-sm transition-all">
+                        <span>Lanjut ke Lembar Refleksi</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- BAGIAN 5: LEMBAR REFLEKSI & CATATAN SISWA                             -->
+        <!-- ===================================================================== -->
+        <section id="section-refleksi" class="tab-section hidden fade-in space-y-6">
+            <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-parchment-200">
+                <div class="mb-6">
+                    <span class="text-xs font-bold uppercase tracking-wider text-terracotta-600">Penugasan & Refleksi Diri</span>
+                    <h2 class="font-serif text-2xl font-bold text-sepia-900 mt-0.5">Lembar Refleksi Sejarah Lokal</h2>
+                    <p class="text-sepia-700 text-sm mt-1">Hubungkan konsep yang telah kamu pelajari dengan sejarah di lingkungan tempat tinggalmu, lalu salin atau unduh hasilnya untuk dikumpulkan kepada guru.</p>
+                </div>
+
+                <form id="reflection-form" onsubmit="event.preventDefault();" class="space-y-5">
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="student-name" class="block text-sm font-bold text-sepia-900 mb-1.5">Nama Lengkap Siswa</label>
+                            <input type="text" id="student-name" placeholder="Contoh: Raka Pratama" class="w-full px-4 py-2.5 rounded-xl bg-parchment-50 border border-parchment-300 focus:outline-none focus:border-terracotta-600 text-sm">
+                        </div>
+                        <div>
+                            <label for="student-class" class="block text-sm font-bold text-sepia-900 mb-1.5">Kelas / Nomor Absen</label>
+                            <input type="text" id="student-class" placeholder="Contoh: X-4 / 21" class="w-full px-4 py-2.5 rounded-xl bg-parchment-50 border border-parchment-300 focus:outline-none focus:border-terracotta-600 text-sm">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="local-event" class="block text-sm font-bold text-sepia-900 mb-1.5">
+                            1. Peristiwa sejarah apa yang pernah terjadi di sekitar daerah / kota tempat tinggalmu?
+                        </label>
+                        <input type="text" id="local-event" placeholder="Contoh: Peristiwa Bandung Lautan Api / Sejarah Berdirinya Monumen atau Gedung Tua di Kotaku" class="w-full px-4 py-2.5 rounded-xl bg-parchment-50 border border-parchment-300 focus:outline-none focus:border-terracotta-600 text-sm">
+                    </div>
+
+                    <div class="grid md:grid-cols-3 gap-4">
+                        <div>
+                            <label for="ref-manusia" class="block text-sm font-bold text-sepia-900 mb-1.5">
+                                2. Unsur Manusia (Siapa tokoh/masyarakat yang terlibat?)
+                            </label>
+                            <textarea id="ref-manusia" rows="3" placeholder="Tuliskan tokoh penggerak atau masyarakat yang berperan..." class="w-full px-3.5 py-2.5 rounded-xl bg-parchment-50 border border-parchment-300 focus:outline-none focus:border-terracotta-600 text-sm"></textarea>
+                        </div>
+                        <div>
+                            <label for="ref-ruang" class="block text-sm font-bold text-sepia-900 mb-1.5">
+                                3. Unsur Ruang (Di mana lokasi terjadinya peristiwa?)
+                            </label>
+                            <textarea id="ref-ruang" rows="3" placeholder="Tuliskan nama tempat, jalan, atau wilayah geografisnya..." class="w-full px-3.5 py-2.5 rounded-xl bg-parchment-50 border border-parchment-300 focus:outline-none focus:border-terracotta-600 text-sm"></textarea>
+                        </div>
+                        <div>
+                            <label for="ref-waktu" class="block text-sm font-bold text-sepia-900 mb-1.5">
+                                4. Unsur Waktu (Kapan terjadi & apa dampaknya kini?)
+                            </label>
+                            <textarea id="ref-waktu" rows="3" placeholder="Tuliskan tanggal/tahun dan perubahan yang masih terasa hingga kini..." class="w-full px-3.5 py-2.5 rounded-xl bg-parchment-50 border border-parchment-300 focus:outline-none focus:border-terracotta-600 text-sm"></textarea>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="ref-meaning" class="block text-sm font-bold text-sepia-900 mb-1.5">
+                            5. Refleksi Pribadi: Mengapa mempelajari keterkaitan manusia, ruang, dan waktu penting bagi kehidupanmu saat ini?
+                        </label>
+                        <textarea id="ref-meaning" rows="3" placeholder="Tuliskan pendapat dan kesimpulanmu sendiri..." class="w-full px-4 py-2.5 rounded-xl bg-parchment-50 border border-parchment-300 focus:outline-none focus:border-terracotta-600 text-sm"></textarea>
+                    </div>
+
+                    <!-- Tombol Aksi Ekspor / Salin -->
+                    <div class="flex flex-wrap items-center gap-3 pt-2">
+                        <button type="button" onclick="copyReflection()" class="inline-flex items-center gap-2 px-5 py-3 bg-terracotta-600 hover:bg-terracotta-700 text-white font-semibold rounded-xl shadow-sm transition-all text-sm">
+                            <i data-lucide="copy" class="w-4 h-4"></i>
+                            <span>Salin Jawaban ke Clipboard</span>
+                        </button>
+                        <button type="button" onclick="downloadReflection()" class="inline-flex items-center gap-2 px-5 py-3 bg-sepia-800 hover:bg-sepia-900 text-white font-semibold rounded-xl shadow-sm transition-all text-sm">
+                            <i data-lucide="download" class="w-4 h-4"></i>
+                            <span>Unduh Laporan (.txt)</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-sepia-900 text-parchment-300 py-6 border-t border-sepia-800 mt-auto">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+            <p class="font-serif text-parchment-100">Modul Ajar Interaktif Sejarah Kelas X SMA • Kurikulum Merdeka</p>
+            <p class="italic text-parchment-300">"Historia Magistra Vitae — Sejarah adalah Guru Kehidupan"</p>
+        </div>
+    </footer>
+
+    <!-- LOGIKA INTERAKTIF APLIKASI -->
+    <script>
+        // =========================================================================
+        // 1. DATA MATERI, STUDI KASUS, DAN KUIS
+        // =========================================================================
+        const unsurData = {
+            manusia: {
+                title: "Manusia: Subjek dan Objek Sejarah",
+                badge: "Penggerak Utama Peristiwa",
+                description: "Dalam ilmu sejarah, manusia memegang peran sentral yang tidak dapat digantikan. Sejarah hanya membicarakan peristiwa yang melibatkan manusia, bukan peristiwa alam semata (kecuali peristiwa alam tersebut berdampak langsung pada kehidupan manusia).",
+                points: [
+                    {
+                        label: "Manusia sebagai Subjek Sejarah",
+                        text: "Manusia berperan sebagai pelaku, penggerak, dan pembuat keputusan yang menciptakan peristiwa sejarah (contoh: Ir. Soekarno dan Drs. Moh. Hatta membacakan teks Proklamasi)."
+                    },
+                    {
+                        label: "Manusia sebagai Objek Sejarah",
+                        text: "Manusia adalah pihak yang dikaji, diceritakan, sekaligus merasakan dampak dari sebuah peristiwa sejarah (contoh: Rakyat Indonesia merasakan dampak kemerdekaan dan perubahan sistem pemerintahan)."
+                    }
+                ],
+                example: "Contoh Konkret: Pada peristiwa Sumpah Pemuda 1928, para pemuda dari berbagai organisasi kedaerahan (Jong Java, Jong Sumatranen Bond, dll.) adalah subjek yang mengikrarkan persatuan, dan generasi bangsa Indonesia adalah objek yang mewarisi semangat persatuan tersebut."
+            },
+            ruang: {
+                title: "Ruang: Dimensi Spasial Peristiwa Sejarah",
+                badge: "Panggung Terjadinya Peristiwa",
+                description: "Ruang (dimensi spasial) adalah tempat di mana berbagai peristiwa sejarah berlangsung. Keberadaan unsur ruang membuat pemahaman kita tentang peristiwa sejarah menjadi nyata, konkret, dan memiliki batas geografis yang jelas.",
+                points: [
+                    {
+                        label: "Keterkaitan Lingkungan & Peristiwa",
+                        text: "Kondisi geografis suatu ruang sering memengaruhi jalannya peristiwa (contoh: Kondisi kepulauan Nusantara mendorong lahirnya kerajaan-kerajaan maritim seperti Sriwijaya)."
+                    },
+                    {
+                        label: "Klasifikasi Sejarah Berdasarkan Ruang",
+                        text: "Berdasarkan cakupan ruangnya, sejarah dibagi menjadi sejarah lokal (tingkat daerah/kota), sejarah nasional (tingkat negara), dan sejarah dunia (global)."
+                    }
+                ],
+                example: "Contoh Konkret: Jalan Pegangsaan Timur No. 56, Jakarta (sekarang Jalan Proklamasi) adalah dimensi ruang yang menjadi saksi bisu pembacaan Proklamasi Kemerdekaan Indonesia."
+            },
+            waktu: {
+                title: "Waktu: Dimensi Temporal & Dinamika Sejarah",
+                badge: "Kapan Peristiwa Terjadi",
+                description: "Waktu (dimensi temporal) adalah kapan suatu peristiwa terjadi. Sejarah mempelajari aktivitas manusia dalam kurun waktu tertentu yang bersifat berkelanjutan dari masa lalu, masa kini, hingga masa depan. Terdapat 4 konsep waktu dalam sejarah:",
+                points: [
+                    {
+                        label: "1. Perkembangan",
+                        text: "Masyarakat bergerak berturut-turut dari bentuk sederhana ke bentuk yang lebih kompleks (contoh: Perkembangan sistem demokrasi dan teknologi komunikasi di Indonesia)."
+                    },
+                    {
+                        label: "2. Kesinambungan",
+                        text: "Suatu kondisi baru yang tetap mewarisi atau melanjutkan tradisi/lembaga lama (contoh: Tradisi musyawarah desa yang tetap dipertahankan hingga masa modern)."
+                    },
+                    {
+                        label: "3. Pengulangan",
+                        text: "Fenomena yang pernah terjadi sebelumnya terulang kembali pada masa sesudahnya, meski pelaku dan waktunya berbeda (contoh: Aksi demonstrasi mahasiswa pada tahun 1966 dan 1998 yang sama-sama menuntut perubahan politik)."
+                    },
+                    {
+                        label: "4. Perubahan",
+                        text: "Pergeseran aspek kehidupan masyarakat secara cepat maupun lambat akibat pengaruh internal/eksternal (contoh: Perubahan status Indonesia dari negara terjajah menjadi negara merdeka pada 17 Agustus 1945)."
+                    }
+                ],
+                example: "Contoh Konkret: Tanggal 17 Agustus 1945 pukul 10.00 WIB menandai titik balik perubahan besar bagi bangsa Indonesia."
+            }
+        };
+
+        const thinkingModes = {
+            diakronik: {
+                title: "Berpikir Diakronik (Kronologis)",
+                motto: "Memanjang dalam Waktu, Menyempit dalam Ruang",
+                colorClass: "border-terracotta-600 bg-terracotta-500/5",
+                badgeColor: "bg-terracotta-600 text-white",
+                explanation: "Kata diakronik berasal dari bahasa Yunani: 'dia' (melintas/melampaui) dan 'chronos' (waktu). Cara berpikir diakronik mengutamakan urutan waktu (kronologi) dari awal hingga akhir suatu peristiwa, sehingga kita dapat melihat proses sebab-akibat dan perubahan dari waktu ke waktu.",
+                visualTimeline: [
+                    { time: "16 Agt 1945 (04.00)", event: "Golongan muda membawa Soekarno-Hatta ke Rengasdengklok" },
+                    { time: "16 Agt 1945 (23.00)", event: "Perumusan teks Proklamasi di rumah Laksamana Maeda" },
+                    { time: "17 Agt 1945 (10.00)", event: "Pembacaan Proklamasi Kemerdekaan di Jl. Pegangsaan Timur 56" },
+                    { time: "18 Agt 1945", event: "Pengesahan UUD 1945 dan pemilihan Presiden-Wakil Presiden" }
+                ],
+                exampleTitle: "Contoh Kajian Diakronik:",
+                exampleText: "Mengkaji 'Kronologi Perang Diponegoro (1825–1830)' dari penyebab pecahnya perang, taktik perang gerilya tahun demi tahun, hingga penangkapan Pangeran Diponegoro."
+            },
+            sinkronik: {
+                title: "Berpikir Sinkronik",
+                motto: "Meluas dalam Ruang, Menyempit dalam Waktu",
+                colorClass: "border-sepia-800 bg-sepia-800/5",
+                badgeColor: "bg-sepia-800 text-white",
+                explanation: "Kata sinkronik berasal dari bahasa Yunani: 'syn' (dengan) dan 'chronos' (waktu). Cara berpikir sinkronik menganalisis suatu peristiwa sejarah pada satu titik waktu tertentu secara mendalam dan menyeluruh dari berbagai aspek (ekonomi, sosial, politik, budaya) dengan meminjam konsep ilmu-ilmu sosial.",
+                visualAspects: [
+                    { aspect: "Aspek Ekonomi", desc: "Kondisi hiperinflasi dan kelangkaan pangan rakyat pada Agustus 1945" },
+                    { aspect: "Aspek Sosial", desc: "Semangat solidaritas dan mobilisasi pemuda di berbagai kota" },
+                    { aspect: "Aspek Politik", desc: "Kekosongan kekuasaan (vacuum of power) setelah Jepang menyerah" },
+                    { aspect: "Aspek Budaya", desc: "Penggunaan Bahasa Indonesia sebagai simbol pemersatu bangsa" }
+                ],
+                exampleTitle: "Contoh Kajian Sinkronik:",
+                exampleText: "Mengkaji 'Kondisi Sosial, Ekonomi, dan Politik Masyarakat Indonesia pada Masa Krisis Moneter Tahun 1998' secara mendalam pada kurun waktu 1998 saja."
+            }
+        };
+
+        const caseStudies = [
+            {
+                title: "Studi Kasus 1: Proklamasi Kemerdekaan Indonesia",
+                description: "Setelah Jepang menyerah kepada Sekutu, bangsa Indonesia memanfaatkan momentum kekosongan kekuasaan untuk menyatakan kemerdekaannya secara resmi kepada dunia.",
+                facts: [
+                    { id: "f1", text: "Ir. Soekarno & Drs. Moh. Hatta", category: "manusia" },
+                    { id: "f2", text: "Jl. Pegangsaan Timur No. 56, Jakarta", category: "ruang" },
+                    { id: "f3", text: "Jumat, 17 Agustus 1945 pukul 10.00 WIB", category: "waktu" },
+                    { id: "f4", text: "Fatmawati (Penjahit Sang Saka Merah Putih)", category: "manusia" },
+                    { id: "f5", text: "Rumah Laksamana Tadashi Maeda (Tempat Perumusan)", category: "ruang" },
+                    { id: "f6", text: "Masa Vacuum of Power Pasca-Perang Dunia II", category: "waktu" }
+                ],
+                analysisChallenge: {
+                    question: "Analisislah mengapa pemilihan lokasi (ruang) di Jl. Pegangsaan Timur No. 56 Jakarta dan waktu 17 Agustus 1945 pukul 10.00 WIB sangat menentukan keberhasilan Proklamasi?",
+                    options: [
+                        "Karena Lapangan Ikada sedang dijaga ketat tentara Jepang bersenjata lengkap sehingga pemindahan ruang ke kediaman Soekarno menghindari bentrokan fisik sebelum teks dibacakan.",
+                        "Karena Jl. Pegangsaan Timur No. 56 merupakan pusat markas militer Sekutu di Asia Tenggara saat itu.",
+                        "Karena tanggal 17 Agustus 1945 merupakan hari libur nasional yang ditetapkan oleh pemerintah pendudukan Jepang."
+                    ],
+                    correct: 0,
+                    explanation: "Analisis Tepat! Perubahan ruang dari Lapangan Ikada ke Jl. Pegangsaan Timur No. 56 adalah keputusan strategis manusia (Soekarno-Hatta) dalam membaca situasi waktu (pengawasan tentara Jepang) agar proklamasi berlangsung aman dan khidmat."
+                }
+            },
+            {
+                title: "Studi Kasus 2: Peristiwa Rengasdengklok",
+                description: "Terjadi perbedaan pendapat antara golongan tua dan golongan muda mengenai waktu pelaksanaan proklamasi, sehingga golongan muda mengamankan Soekarno-Hatta ke luar kota Jakarta.",
+                facts: [
+                    { id: "r1", text: "Sukarni, Wikana, & Chaerul Saleh (Golongan Muda)", category: "manusia" },
+                    { id: "r2", text: "Rengasdengklok, Kabupaten Karawang, Jawa Barat", category: "ruang" },
+                    { id: "r3", text: "16 Agustus 1945 dini hari hingga malam hari", category: "waktu" },
+                    { id: "r4", text: "Achmad Soebardjo (Penengah Golongan Tua & Muda)", category: "manusia" },
+                    { id: "r5", text: "Markas PETA di Rengasdengklok", category: "ruang" },
+                    { id: "r6", text: "Sehari menjelang Proklamasi Kemerdekaan RI", category: "waktu" }
+                ],
+                analysisChallenge: {
+                    question: "Analisislah keterkaitan unsur manusia dan ruang dalam pemilihan kota Rengasdengklok sebagai tempat pengamanan Soekarno-Hatta!",
+                    options: [
+                        "Rengasdengklok dipilih karena memiliki pelabuhan internasional untuk melarikan diri ke luar negeri.",
+                        "Rengasdengklok berada di bawah kendali penuh tentara PETA yang pro-kemerdekaan dan terpencil dari pantauan tentara Jepang di Jakarta.",
+                        "Rengasdengklok merupakan tempat kelahiran seluruh tokoh golongan muda."
+                    ],
+                    correct: 1,
+                    explanation: "Analisis Tepat! Secara geografis (ruang), Rengasdengklok terpencil dari Jakarta, dan secara sosial-militer (manusia), wilayah tersebut dikuasai pasukan PETA pimpinan Shodanco Subeno yang mendukung golongan muda."
+                }
+            },
+            {
+                title: "Studi Kasus 3: Pertempuran Surabaya",
+                description: "Pertempuran heroik terbesar pasca-kemerdekaan antara rakyat dan tentara Indonesia melawan pasukan Sekutu (Inggris) yang memicu diperingatinya Hari Pahlawan.",
+                facts: [
+                    { id: "s1", text: "Bung Tomo & Gubernur Suryo", category: "manusia" },
+                    { id: "s2", text: "Kota Surabaya & Jembatan Merah, Jawa Timur", category: "ruang" },
+                    { id: "s3", text: "10 November 1945", category: "waktu" },
+                    { id: "s4", text: "Brigadir Jenderal A.W.S. Mallaby", category: "manusia" },
+                    { id: "s5", text: "Gedung Internatio Surabaya", category: "ruang" },
+                    { id: "s6", text: "Masa Revolusi Fisik Mempertahankan Kemerdekaan", category: "waktu" }
+                ],
+                analysisChallenge: {
+                    question: "Analisislah dampak perubahan yang dihasilkan dari perlawanan rakyat Surabaya (manusia) pada 10 November 1945 (waktu) bagi diplomasi Indonesia!",
+                    options: [
+                        "Inggris langsung menyerahkan seluruh wilayah Asia Tenggara kepada Indonesia pada hari itu juga.",
+                        "Membuka mata dunia internasional bahwa kemerdekaan Indonesia didukung penuh oleh rakyatnya, bukan sekadar negara boneka buatan Jepang.",
+                        "Menyebabkan ibu kota negara dipindahkan secara permanen dari Jakarta ke Surabaya."
+                    ],
+                    correct: 1,
+                    explanation: "Analisis Tepat! Perlawanan sengit di ruang Kota Surabaya membuktikan kepada Sekutu dan PBB bahwa Republik Indonesia benar-benar ada dan memiliki dukungan rakyat yang kuat."
+                }
+            }
+        ];
+
+        const quizQuestions = [
+            {
+                question: "Peristiwa letusan Gunung Tambora pada tahun 1815 di Pulau Sumbawa menyebabkan gagal panen global dan kelaparan di berbagai belahan dunia. Mengapa peristiwa alam tersebut dikategorikan sebagai peristiwa sejarah?",
+                options: [
+                    "Karena terjadi pada masa lampau lebih dari satu abad yang lalu.",
+                    "Karena memiliki skala letusan yang sangat besar dalam ilmu geografi.",
+                    "Karena peristiwa tersebut memengaruhi kehidupan dan aktivitas manusia secara luas.",
+                    "Karena terjadi di wilayah ruang yang jelas yaitu Pulau Sumbawa."
+                ],
+                correct: 2,
+                explanation: "Peristiwa alam murni bukanlah peristiwa sejarah kecuali peristiwa tersebut berdampak langsung terhadap kehidupan manusia (manusia sebagai objek yang merasakan dampak peristiwa)."
+            },
+            {
+                question: "Seorang peneliti sejarah menulis buku berjudul 'Perkembangan Sistem Transportasi Kereta Api di Pulau Jawa dari Masa Kolonial hingga Era Modern (1867–2024)'. Cara berpikir sejarah yang dominan digunakan oleh peneliti tersebut adalah...",
+                options: [
+                    "Sinkronik, karena membahas berbagai aspek transportasi di seluruh Pulau Jawa.",
+                    "Diakronik, karena menelusuri proses perkembangan peristiwa secara memanjang dalam waktu.",
+                    "Anakronik, karena mencampurkan peristiwa masa kolonial dengan masa modern.",
+                    "Kausalitas tunggal, karena hanya berfokus pada satu penyebab perubahan."
+                ],
+                correct: 1,
+                explanation: "Judul tersebut menekankan rentang waktu yang panjang (1867–2024) untuk melihat proses perkembangan secara kronologis, yang merupakan ciri utama berpikir diakronik (memanjang dalam waktu)."
+            },
+            {
+                question: "Pada tahun 1966 dan tahun 1998, mahasiswa di Indonesia melakukan gerakan demonstrasi besar-besaran yang menuntut perbaikan kondisi politik dan ekonomi nasional. Dalam konsep waktu sejarah, fenomena ini menunjukkan adanya...",
+                options: [
+                    "Kesinambungan kebijakan pemerintah dari masa ke masa.",
+                    "Perkembangan teknologi komunikasi di kalangan mahasiswa.",
+                    "Pengulangan pola peristiwa sejarah pada kurun waktu yang berbeda.",
+                    "Perubahan sosial yang terjadi secara lambat (evolusi)."
+                ],
+                correct: 2,
+                explanation: "Pengulangan dalam sejarah terjadi ketika fenomena yang serupa pernah terjadi di masa lampau terulang kembali di masa berikutnya, meskipun pelaku, tempat, dan konteks waktunya berbeda."
+            },
+            {
+                question: "Perhatikan pernyataan berikut: 'Kajian mendalam mengenai struktur masyarakat, kondisi ekonomi rakyat, dan dinamika politik di Kota Yogyakarta pada bulan Januari 1946 saat menjadi ibu kota negara.' Kajian tersebut menerapkan pendekatan...",
+                options: [
+                    "Diakronik, karena berfokus pada kronologi perpindahan ibu kota negara.",
+                    "Sinkronik, karena membedah berbagai aspek sosial-politik pada satu titik waktu tertentu.",
+                    "Periodisasi, karena membagi sejarah Indonesia ke dalam beberapa zaman.",
+                    "Historiografi tradisional, karena berpusat pada wilayah keraton."
+                ],
+                correct: 1,
+                explanation: "Pendekatan sinkronik membatasi waktu (hanya Januari 1946) tetapi meluaskan analisis ruang dan aspek kajiannya (struktur masyarakat, ekonomi, dan politik secara bersamaan)."
+            },
+            {
+                question: "Mengapa unsur ruang (spasial) sangat penting dalam merekonstruksi sebuah peristiwa sejarah lokal di daerah tempat tinggal siswa?",
+                options: [
+                    "Agar peristiwa sejarah lokal dapat menggantikan peran sejarah nasional.",
+                    "Agar sejarawan dapat menentukan siapa tokoh yang paling berjasa secara mutlak.",
+                    "Karena ruang memberikan batas geografis yang konkret sehingga peristiwa dapat dibuktikan jejaknya.",
+                    "Karena setiap ruang geografis pasti memiliki peristiwa sejarah yang sama."
+                ],
+                correct: 2,
+                explanation: "Unsur ruang membuat peristiwa sejarah menjadi nyata dan konkret karena terikat pada lokasi geografis tertentu, yang memudahkan penelusuran jejak sejarah dan pemahaman konteks lingkungan tempat peristiwa terjadi."
+            }
+        ];
+
+        // =========================================================================
+        // 2. STATE APLIKASI & NAVIGASI TAB
+        // =========================================================================
+        let state = {
+            visitedTabs: new Set(['tp']),
+            tpChecked: 0,
+            currentCaseIndex: 0,
+            selectedFactId: null,
+            placedFacts: {}, // { factId: 'manusia' | 'ruang' | 'waktu' }
+            caseCompleted: [false, false, false],
+            quizAnswers: {}, // { questionIndex: optionIndex }
+        };
+
+        function switchTab(tabId) {
+            // Sembunyikan semua section
+            document.querySelectorAll('.tab-section').forEach(el => el.classList.add('hidden'));
+            // Tampilkan section tujuan
+            const targetSection = document.getElementById(`section-${tabId}`);
+            if (targetSection) targetSection.classList.remove('hidden');
+
+            // Update gaya tombol navigasi
+            document.querySelectorAll('.nav-tab').forEach(btn => {
+                btn.classList.remove('bg-sepia-800', 'text-parchment-50', 'shadow-sm');
+                btn.classList.add('text-sepia-800', 'hover:bg-parchment-200');
+            });
+            const activeBtn = document.getElementById(`tab-btn-${tabId}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('text-sepia-800', 'hover:bg-parchment-200');
+                activeBtn.classList.add('bg-sepia-800', 'text-parchment-50', 'shadow-sm');
+            }
+
+            state.visitedTabs.add(tabId);
+            updateOverallProgress();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function updateOverallProgress() {
+            // Hitung progres gabungan dari kunjungan tab (30%), checklist TP (20%), studi kasus (25%), dan kuis (25%)
+            const tabScore = (state.visitedTabs.size / 5) * 30;
+            const tpScore = (state.tpChecked / 4) * 20;
+            const completedCasesCount = state.caseCompleted.filter(Boolean).length;
+            const caseScore = (completedCasesCount >= 1 ? 25 : 0);
+            const quizAnsweredCount = Object.keys(state.quizAnswers).length;
+            const quizScore = (quizAnsweredCount / quizQuestions.length) * 25;
+
+            const total = Math.min(100, Math.round(tabScore + tpScore + caseScore + quizScore));
+            document.getElementById('progress-bar').style.width = `${total}%`;
+            document.getElementById('progress-text').textContent = `${total}%`;
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const bgClass = type === 'success' ? 'bg-emerald-800 border-emerald-600' : 
+                            type === 'error' ? 'bg-red-800 border-red-600' : 'bg-sepia-900 border-gold-500';
+            
+            toast.className = `${bgClass} text-white px-4 py-3 rounded-xl shadow-lg border text-sm font-medium flex items-center gap-2.5 pointer-events-auto fade-in max-w-sm`;
+            toast.innerHTML = `<span>${message}</span>`;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        // =========================================================================
+        // 3. BAGIAN 1: CHECKLIST TUJUAN PEMBELAJARAN
+        // =========================================================================
+        function updateTpProgress() {
+            const checkboxes = document.querySelectorAll('.tp-check');
+            let checkedCount = 0;
+            checkboxes.forEach(cb => { if (cb.checked) checkedCount++; });
+            state.tpChecked = checkedCount;
+            document.getElementById('tp-counter').textContent = `${checkedCount} / 4 Tercapai`;
+            updateOverallProgress();
+        }
+
+        // =========================================================================
+        // 4. BAGIAN 2: EKSPLORASI MATERI (UNSUR SEJARAH & DIAKRONIK-SINKRONIK)
+        // =========================================================================
+        function selectUnsur(key) {
+            const data = unsurData[key];
+            if (!data) return;
+
+            // Update styling kartu tombol
+            ['manusia', 'ruang', 'waktu'].forEach(item => {
+                const btn = document.getElementById(`btn-unsur-${item}`);
+                if (item === key) {
+                    btn.classList.remove('border-parchment-200', 'bg-parchment-50');
+                    btn.classList.add('border-terracotta-600', 'bg-parchment-100', 'shadow-sm');
+                } else {
+                    btn.classList.remove('border-terracotta-600', 'bg-parchment-100', 'shadow-sm');
+                    btn.classList.add('border-parchment-200', 'bg-parchment-50');
+                }
+            });
+
+            // Render detail
+            const panel = document.getElementById('unsur-detail-panel');
+            const pointsHtml = data.points.map(p => `
+                <div class="bg-white p-4 rounded-xl border border-parchment-200">
+                    <h4 class="font-bold text-sepia-900 text-sm mb-1">${p.label}</h4>
+                    <p class="text-xs sm:text-sm text-sepia-700 leading-relaxed">${p.text}</p>
+                </div>
+            `).join('');
+
+            panel.innerHTML = `
+                <div class="fade-in">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <h3 class="font-serif text-xl font-bold text-sepia-900">${data.title}</h3>
+                        <span class="px-3 py-1 bg-sepia-800 text-parchment-50 text-xs font-semibold rounded-full">${data.badge}</span>
+                    </div>
+                    <p class="text-sm text-sepia-800 leading-relaxed mb-4">${data.description}</p>
+                    <div class="grid sm:grid-cols-2 gap-3 mb-4">
+                        ${pointsHtml}
+                    </div>
+                    <div class="bg-terracotta-500/10 border-l-4 border-terracotta-600 p-3.5 rounded-r-xl text-xs sm:text-sm text-sepia-900">
+                        <strong>${data.example.split(':')[0]}:</strong>${data.example.split(':').slice(1).join(':')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function setThinkingMode(mode) {
+            const data = thinkingModes[mode];
+            const btnDia = document.getElementById('mode-btn-diakronik');
+            const btnSin = document.getElementById('mode-btn-sinkronik');
+
+            if (mode === 'diakronik') {
+                btnDia.className = "px-4 py-2 rounded-lg text-sm font-bold transition-all bg-terracotta-600 text-white shadow-sm";
+                btnSin.className = "px-4 py-2 rounded-lg text-sm font-bold transition-all text-sepia-800 hover:text-sepia-900";
+            } else {
+                btnSin.className = "px-4 py-2 rounded-lg text-sm font-bold transition-all bg-sepia-800 text-white shadow-sm";
+                btnDia.className = "px-4 py-2 rounded-lg text-sm font-bold transition-all text-sepia-800 hover:text-sepia-900";
+            }
+
+            const box = document.getElementById('thinking-visual-box');
+            let visualDiagram = '';
+
+            if (mode === 'diakronik') {
+                visualDiagram = `
+                    <div class="my-5">
+                        <div class="text-xs font-bold uppercase tracking-wider text-terracotta-700 mb-3 flex items-center gap-1.5">
+                            <i data-lucide="arrow-right-circle" class="w-4 h-4"></i> Visualisasi Garis Waktu Kronologis (Memanjang dalam Waktu)
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 relative">
+                            ${data.visualTimeline.map((item, idx) => `
+                                <div class="bg-white p-3.5 rounded-xl border-2 border-terracotta-500/40 relative">
+                                    <span class="inline-block px-2 py-0.5 bg-terracotta-600 text-white text-[11px] font-bold rounded mb-1.5">${item.time}</span>
+                                    <p class="text-xs text-sepia-900 font-medium">${item.event}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            } else {
+                visualDiagram = `
+                    <div class="my-5">
+                        <div class="text-xs font-bold uppercase tracking-wider text-sepia-800 mb-3 flex items-center gap-1.5">
+                            <i data-lucide="layers" class="w-4 h-4"></i> Visualisasi Irisan Aspek Kajian (Meluas dalam Ruang pada 1 Waktu: Agustus 1945)
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                            ${data.visualAspects.map(item => `
+                                <div class="bg-white p-3.5 rounded-xl border-2 border-sepia-800/30">
+                                    <span class="inline-block px-2 py-0.5 bg-sepia-800 text-parchment-50 text-[11px] font-bold rounded mb-1.5">${item.aspect}</span>
+                                    <p class="text-xs text-sepia-900 font-medium">${item.desc}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            box.innerHTML = `
+                <div class="fade-in">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <h3 class="font-serif text-xl font-bold text-sepia-900">${data.title}</h3>
+                        <span class="px-3 py-1 rounded-full text-xs font-bold ${data.badgeColor}">${data.motto}</span>
+                    </div>
+                    <p class="text-sm text-sepia-800 leading-relaxed">${data.explanation}</p>
+                    ${visualDiagram}
+                    <div class="bg-white p-4 rounded-xl border border-parchment-300 text-xs sm:text-sm text-sepia-900">
+                        <strong class="text-terracotta-700">${data.exampleTitle}</strong> ${data.exampleText}
+                    </div>
+                </div>
+            `;
+            lucide.createIcons();
+        }
+
+        // =========================================================================
+        // 5. BAGIAN 3: STUDI KASUS INTERAKTIF (PEMETAAN FAKTA)
+        // =========================================================================
+        function loadCaseStudy(index) {
+            state.currentCaseIndex = index;
+            state.selectedFactId = null;
+            state.placedFacts = {};
+
+            // Update tombol tab studi kasus
+            document.querySelectorAll('.case-btn').forEach((btn, idx) => {
+                if (idx === index) {
+                    btn.className = "case-btn px-4 py-2.5 rounded-xl text-sm font-bold border-2 border-terracotta-600 bg-terracotta-600 text-white transition-all";
+                } else {
+                    btn.className = "case-btn px-4 py-2.5 rounded-xl text-sm font-bold border-2 border-parchment-300 bg-parchment-50 text-sepia-800 hover:border-terracotta-500 transition-all";
+                }
+            });
+
+            const currentCase = caseStudies[index];
+            document.getElementById('case-title').textContent = currentCase.title;
+            document.getElementById('case-description').textContent = currentCase.description;
+            document.getElementById('case-feedback').classList.add('hidden');
+
+            renderCaseBoard();
+            renderAnalysisChallenge(index);
+        }
+
+        function renderCaseBoard() {
+            const currentCase = caseStudies[state.currentCaseIndex];
+            const poolEl = document.getElementById('fact-cards-pool');
+            const zones = {
+                manusia: document.getElementById('zone-manusia'),
+                ruang: document.getElementById('zone-ruang'),
+                waktu: document.getElementById('zone-waktu')
+            };
+
+            // Bersihkan kontainer sebelum me-render ulang
+            poolEl.innerHTML = '';
+            Object.values(zones).forEach(zone => { if (zone) zone.innerHTML = ''; });
+
+            let unplacedCount = 0;
+
+            currentCase.facts.forEach(fact => {
+                const placedCategory = state.placedFacts[fact.id];
+                if (placedCategory && zones[placedCategory]) {
+                    // Render kartu yang sudah ditempatkan di zona kategori
+                    const placedCard = document.createElement('div');
+                    placedCard.className = "p-2.5 bg-white border border-emerald-400 rounded-lg text-xs font-medium text-sepia-900 shadow-xs flex items-center justify-between gap-2 fade-in";
+                    placedCard.innerHTML = `
+                        <span>${fact.text}</span>
+                        <span class="text-emerald-600 font-bold shrink-0">✓</span>
+                    `;
+                    zones[placedCategory].appendChild(placedCard);
+                } else {
+                    // Render kartu yang masih berada di pool pilihan
+                    unplacedCount++;
+                    const isSelected = state.selectedFactId === fact.id;
+                    const cardBtn = document.createElement('button');
+                    cardBtn.type = 'button';
+                    cardBtn.onclick = () => selectFactCard(fact.id);
+                    cardBtn.className = isSelected
+                        ? "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-terracotta-600 text-white border-2 border-terracotta-700 shadow-sm transform -translate-y-0.5 transition-all"
+                        : "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white text-sepia-900 border-2 border-parchment-300 hover:border-terracotta-500 transition-all";
+                    cardBtn.textContent = fact.text;
+                    poolEl.appendChild(cardBtn);
+                }
+            });
+
+            // Jika semua kartu fakta berhasil dipetakan
+            if (unplacedCount === 0) {
+                poolEl.innerHTML = `
+                    <div class="w-full text-center py-2 text-xs sm:text-sm font-semibold text-emerald-800 flex items-center justify-center gap-2">
+                        <span>🎉 Luar biasa! Semua fakta sejarah berhasil dipetakan ke unsur yang tepat.</span>
+                    </div>
+                `;
+                if (!state.caseCompleted[state.currentCaseIndex]) {
+                    state.caseCompleted[state.currentCaseIndex] = true;
+                    updateOverallProgress();
+                }
+            }
+        }
+
+        function renderAnalysisChallenge(index) {
+            const challenge = caseStudies[index].analysisChallenge;
+            const qEl = document.getElementById('analysis-question');
+            const optEl = document.getElementById('analysis-options');
+            const fbEl = document.getElementById('analysis-feedback');
+
+            qEl.textContent = challenge.question;
+            fbEl.classList.add('hidden');
+            optEl.innerHTML = '';
+
+            challenge.options.forEach((optText, optIdx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = "w-full text-left p-3 rounded-lg bg-sepia-800 hover:bg-sepia-700 border border-sepia-700 text-parchment-100 text-xs sm:text-sm transition-all flex items-start gap-2.5";
+                btn.innerHTML = `<span class="font-bold text-gold-500">${String.fromCharCode(65 + optIdx)}.</span><span>${optText}</span>`;
+                btn.onclick = () => checkAnalysisAnswer(index, optIdx);
+                optEl.appendChild(btn);
+            });
+        }
+
+        function checkAnalysisAnswer(caseIdx, chosenIdx) {
+            const challenge = caseStudies[caseIdx].analysisChallenge;
+            const fbEl = document.getElementById('analysis-feedback');
+            fbEl.classList.remove('hidden', 'bg-emerald-900/80', 'border-emerald-500', 'text-emerald-100', 'bg-red-900/80', 'border-red-500', 'text-red-100');
+
+            if (chosenIdx === challenge.correct) {
+                fbEl.classList.add('bg-emerald-900/80', 'border', 'border-emerald-500', 'text-emerald-100');
+                fbEl.innerHTML = `<strong>✓ Analisis Tepat!</strong> ${challenge.explanation}`;
+            } else {
+                fbEl.classList.add('bg-red-900/80', 'border', 'border-red-500', 'text-red-100');
+                fbEl.innerHTML = `<strong>✕ Kurang Tepat.</strong> Coba hubungkan kembali bagaimana kondisi lokasi (ruang) dan situasi saat itu (waktu) memengaruhi tindakan para tokohnya.`;
+            }
+        }
+
+        function selectFactCard(factId) {
+            state.selectedFactId = (state.selectedFactId === factId) ? null : factId;
+            renderCaseBoard();
+        }
+
+        function placeSelectedFact(targetCategory) {
+            const feedbackBox = document.getElementById('case-feedback');
+            if (!state.selectedFactId) {
+                showToast("Pilih salah satu kartu fakta terlebih dahulu di Langkah 1!", "info");
+                return;
+            }
+
+            const currentCase = caseStudies[state.currentCaseIndex];
+            const fact = currentCase.facts.find(f => f.id === state.selectedFactId);
+            if (!fact) return;
+
+            feedbackBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-300', 'text-emerald-900', 'bg-red-50', 'border-red-300', 'text-red-900');
+
+            if (fact.category === targetCategory) {
+                state.placedFacts[fact.id] = targetCategory;
+                state.selectedFactId = null;
+                feedbackBox.classList.add('bg-emerald-50', 'border-emerald-300', 'text-emerald-900');
+                feedbackBox.innerHTML = `<strong>Tepat Sekali!</strong> "<em>${fact.text}</em>" termasuk ke dalam unsur <strong>${targetCategory.toUpperCase()}</strong>.`;
+                renderCaseBoard();
+            } else {
+                const labelMap = { manusia: "Manusia (Tokoh/Pelaku)", ruang: "Ruang (Lokasi/Tempat)", waktu: "Waktu (Kapan/Periode)" };
+                feedbackBox.classList.add('bg-red-50', 'border-red-300', 'text-red-900');
+                feedbackBox.innerHTML = `<strong>Kurang Tepat!</strong> "<em>${fact.text}</em>" bukan merupakan unsur ${labelMap[targetCategory]}. Coba perhatikan kembali apakah fakta tersebut merujuk pada pelaku, lokasi, atau waktu terjadinya peristiwa.`;
+            }
+        }
+
+        function resetCaseStudy() {
+            loadCaseStudy(state.currentCaseIndex);
+        }
+
+        // =========================================================================
+        // 6. BAGIAN 4: KUIS EVALUASI HOTS
+        // =========================================================================
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = '';
+
+            quizQuestions.forEach((q, qIdx) => {
+                const userAnswer = state.quizAnswers[qIdx];
+                const isAnswered = userAnswer !== undefined;
+
+                const card = document.createElement('div');
+                card.className = "bg-parchment-50 rounded-xl p-5 sm:p-6 border border-parchment-300";
+
+                const optionsHtml = q.options.map((opt, optIdx) => {
+                    let btnStyle = "bg-white border-parchment-300 text-sepia-900 hover:border-terracotta-500";
+                    let iconIndicator = `<span class="w-6 h-6 rounded-full border border-sepia-700/40 flex items-center justify-center text-xs font-bold shrink-0">${String.fromCharCode(65 + optIdx)}</span>`;
+
+                    if (isAnswered) {
+                        if (optIdx === q.correct) {
+                            btnStyle = "bg-emerald-50 border-emerald-500 text-emerald-950 font-semibold";
+                            iconIndicator = `<span class="w-6 h-6 rounded-full bg-emerald-600 text-white flex items-center justify-center text-xs font-bold shrink-0">✓</span>`;
+                        } else if (optIdx === userAnswer && userAnswer !== q.correct) {
+                            btnStyle = "bg-red-50 border-red-400 text-red-950";
+                            iconIndicator = `<span class="w-6 h-6 rounded-full bg-red-600 text-white flex items-center justify-center text-xs font-bold shrink-0">✕</span>`;
+                        } else {
+                            btnStyle = "bg-white/60 border-parchment-200 text-sepia-700 opacity-75";
+                        }
+                    }
+
+                    return `
+                        <button type="button" ${isAnswered ? 'disabled' : ''} onclick="answerQuiz(${qIdx}, ${optIdx})" 
+                            class="w-full text-left p-3.5 rounded-xl border transition-all flex items-start gap-3 text-sm ${btnStyle}">
+                            ${iconIndicator}
+                            <span class="leading-snug pt-0.5">${opt}</span>
+                        </button>
+                    `;
+                }).join('');
+
+                const explanationHtml = isAnswered ? `
+                    <div class="mt-4 p-4 rounded-xl text-xs sm:text-sm fade-in ${userAnswer === q.correct ? 'bg-emerald-100/70 text-emerald-950 border border-emerald-300' : 'bg-amber-50 text-sepia-900 border border-amber-300'}">
+                        <strong>${userAnswer === q.correct ? 'Jawaban Benar!' : 'Pembahasan:'}</strong> ${q.explanation}
+                    </div>
+                ` : '';
+
+                card.innerHTML = `
+                    <div class="flex items-start gap-3 mb-4">
+                        <span class="px-2.5 py-1 bg-sepia-800 text-parchment-50 text-xs font-bold rounded-lg shrink-0">Soal ${qIdx + 1}</span>
+                        <h3 class="font-semibold text-sepia-900 text-sm sm:text-base leading-relaxed">${q.question}</h3>
+                    </div>
+                    <div class="space-y-2.5">
+                        ${optionsHtml}
+                    </div>
+                    ${explanationHtml}
+                `;
+
+                container.appendChild(card);
+            });
+
+            updateQuizScore();
+        }
+
+        function answerQuiz(qIdx, optIdx) {
+            if (state.quizAnswers[qIdx] !== undefined) return;
+            state.quizAnswers[qIdx] = optIdx;
+            renderQuiz();
+            updateOverallProgress();
+        }
+
+        function updateQuizScore() {
+            const totalQuestions = quizQuestions.length;
+            let correctCount = 0;
+            Object.keys(state.quizAnswers).forEach(qIdx => {
+                if (state.quizAnswers[qIdx] === quizQuestions[qIdx].correct) {
+                    correctCount++;
+                }
+            });
+
+            const score = correctCount * 20;
+            document.getElementById('quiz-score-display').textContent = `${score} / 100`;
+
+            const summaryBox = document.getElementById('quiz-summary');
+            if (Object.keys(state.quizAnswers).length === totalQuestions) {
+                summaryBox.classList.remove('hidden');
+                let predicate = score >= 80 ? "Sangat Baik! Pemahaman konsep sejarahmu sudah matang." :
+                                score >= 60 ? "Cukup Baik! Pelajari kembali pembahasan soal yang masih keliru." :
+                                "Perlu Penguatan. Mari baca kembali bagian Eksplorasi Materi dan coba lagi.";
+                document.getElementById('quiz-summary-text').textContent = `Kamu menjawab benar ${correctCount} dari ${totalQuestions} soal dengan skor akhir ${score}. ${predicate}`;
+            } else {
+                summaryBox.classList.add('hidden');
+            }
+        }
+
+        function resetQuiz() {
+            state.quizAnswers = {};
+            renderQuiz();
+            updateOverallProgress();
+            showToast("Kuis telah direset. Silakan kerjakan kembali!", "info");
+        }
+
+        // =========================================================================
+        // 7. BAGIAN 5: REFLEKSI SISWA (SALIN & UNDUH)
+        // =========================================================================
+        function buildReflectionText() {
+            const name = document.getElementById('student-name').value.trim() || "(Belum diisi)";
+            const sClass = document.getElementById('student-class').value.trim() || "(Belum diisi)";
+            const eventName = document.getElementById('local-event').value.trim() || "(Belum diisi)";
+            const manusia = document.getElementById('ref-manusia').value.trim() || "(Belum diisi)";
+            const ruang = document.getElementById('ref-ruang').value.trim() || "(Belum diisi)";
+            const waktu = document.getElementById('ref-waktu').value.trim() || "(Belum diisi)";
+            const meaning = document.getElementById('ref-meaning').value.trim() || "(Belum diisi)";
+            const score = document.getElementById('quiz-score-display').textContent;
+
+            return `====================================================
+LEMBAR REFLEKSI & ANALISIS SEJARAH LOKAL (KELAS X)
+Topik: Konsep Dasar Sejarah (Manusia, Ruang, dan Waktu)
+====================================================
+Nama Siswa      : ${name}
+Kelas / Absen   : ${sClass}
+Skor Kuis HOTS  : ${score}
+
+1. PERISTIWA SEJARAH LOKAL PILIHAN:
+${eventName}
+
+2. ANALISIS UNSUR MANUSIA (TOKOH / MASYARAKAT):
+${manusia}
+
+3. ANALISIS UNSUR RUANG (LOKASI PERISTIWA):
+${ruang}
+
+4. ANALISIS UNSUR WAKTU (KAPAN & DAMPAKNYA KINI):
+${waktu}
+
+5. REFLEKSI PRIBADI SISWA:
+${meaning}
+====================================================`;
+        }
+
+        function copyReflection() {
+            const text = buildReflectionText();
+            const tempTextArea = document.createElement("textarea");
+            tempTextArea.value = text;
+            document.body.appendChild(tempTextArea);
+            tempTextArea.select();
+            try {
+                document.execCommand("copy");
+                showToast("Jawaban refleksi berhasil disalin! Silakan tempel (paste) di Google Classroom / WhatsApp Guru.", "success");
+            } catch (err) {
+                showToast("Gagal menyalin teks. Silakan gunakan tombol Unduh Laporan.", "error");
+            }
+            document.body.removeChild(tempTextArea);
+        }
+
+        function downloadReflection() {
+            const text = buildReflectionText();
+            const name = (document.getElementById('student-name').value.trim() || "Siswa").replace(/\s+/g, '_');
+            const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = `Refleksi_Sejarah_${name}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast("File laporan refleksi berhasil diunduh!", "success");
+        }
+
+        // =========================================================================
+        // 8. INISIALISASI SAAT HALAMAN DIMUAT
+        // =========================================================================
+        window.onload = function () {
+            lucide.createIcons();
+            selectUnsur('manusia');
+            setThinkingMode('diakronik');
+            loadCaseStudy(0);
+            renderQuiz();
+            updateOverallProgress();
+        };
+    </script>
+</body>
+</html>
